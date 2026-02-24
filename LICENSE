@@ -1,201 +1,563 @@
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session Report with Logo Text</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #000;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .logo {
+      font-size: 28px;         /* Size of the logo text */
+      font-weight: bold;        /* Make it bold */
+      color: #0073e6;           /* Optional: logo color */
+      font-family: 'Arial Black', sans-serif;  /* Optional font */
+    }
+    header h1 {
+      text-align: center;
+      flex-grow: 1;
+      margin: 0;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
 
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+<header>
+  <!-- Logo as text -->
+  <div class="logo">Songea girl's Academy</div>
+  
+  <!-- Session Title in the center -->
+  <h1>Session Report</h1>
+</header>
 
-   1. Definitions.
+<p>Content of your session report goes here...</p>
 
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session Report Header</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    td {
+      padding: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 8px 15px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
 
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
+<h2 contenteditable="true" id="sessionTitle">Enter Session Title Here</h2>
 
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
+<table>
+  <tr>
+    <td><strong>Date:</strong></td>
+    <td contenteditable="true" id="sessionDate">Enter date</td>
+  </tr>
+  <tr>
+    <td><strong>Time:</strong></td>
+    <td contenteditable="true" id="sessionTime">Enter time</td>
+  </tr>
+  <tr>
+    <td><strong>Venue:</strong></td>
+    <td contenteditable="true" id="sessionVenue">Enter venue</td>
+  </tr>
+  <tr>
+    <td><strong>Facilitator:</strong></td>
+    <td contenteditable="true" id="sessionFacilitator">Enter facilitator name</td>
+  </tr>
+  <tr>
+    <td><strong>Participants:</strong></td>
+    <td contenteditable="true" id="sessionParticipants">Enter participant names</td>
+  </tr>
+</table>
 
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
+<button onclick="saveHeader()">Save Header</button>
+<button onclick="clearHeader()">Clear Header</button>
 
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
+<script>
+function saveHeader() {
+  localStorage.setItem("sessionTitle", document.getElementById("sessionTitle").innerText);
+  localStorage.setItem("sessionDate", document.getElementById("sessionDate").innerText);
+  localStorage.setItem("sessionTime", document.getElementById("sessionTime").innerText);
+  localStorage.setItem("sessionVenue", document.getElementById("sessionVenue").innerText);
+  localStorage.setItem("sessionFacilitator", document.getElementById("sessionFacilitator").innerText);
+  localStorage.setItem("sessionParticipants", document.getElementById("sessionParticipants").innerText);
+  alert("Header saved successfully!");
+}
 
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
+window.onload = function() {
+  document.getElementById("sessionTitle").innerText = localStorage.getItem("sessionTitle") || "Enter Session Title Here";
+  document.getElementById("sessionDate").innerText = localStorage.getItem("sessionDate") || "Enter date";
+  document.getElementById("sessionParticipants");
+  location.reload();
+}
+</script>
 
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
+</body>
+</html>
+       
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 10px;
+        }
 
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
 
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
+        table, th, td {
+            border: 1px solid #333;
+        }
 
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
 
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
+        th {
+            background-color: #f2f2f2;
+        }
 
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
+        .section-title {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
 
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
+        .status-select {
+            width: 100%;
+            padding: 5px;
+        }
 
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
+        .form-container {
+            margin-top: 20px;
+        }
 
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
+        .result-container {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
 
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
+    <h1>Attendance Registration</h1>
 
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
+    <!-- Form for entering new attendance -->
+    <div class="form-container">
+        <h2>Enter Attendance Information</h2>
+        <form id="attendanceForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
 
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="">Select Status</option>
+                <option value="Attendant">Attendant</option>
+                <option value="Absentee">Absentee</option>
+                <option value="Apology">Apology</option>
+            </select><br><br>
 
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
+            <button type="submit">Submit</button>
+        </form>
+    </div>
 
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
+    <!-- Container to show the results -->
+    <div class="result-container" id="resultContainer">
+        <h2>Attendance Results</h2>
+        
+        <div class="section-title">Attendees</div>
+        <table id="attendeesTable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Attendees data will be inserted here -->
+            </tbody>
+        </table>
 
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
+        <div class="section-title">Absentees</div>
+        <table id="absenteesTable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Absentees data will be inserted here -->
+            </tbody>
+        </table>
 
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
+        <div class="section-title">Apologies</div>
+        <table id="apologiesTable">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Apologies data will be inserted here -->
+            </tbody>
+        </table>
+    </div>
 
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
+    <script>
+        // Initialize variables for keeping track of table entries
+        let attendeesCounter = 1;
+        let absenteesCounter = 1;
+        let apologiesCounter = 1;
 
-   END OF TERMS AND CONDITIONS
+        // Get references to the form and result containers
+        const form = document.getElementById('attendanceForm');
+        const nameInput = document.getElementById('name');
+        const statusSelect = document.getElementById('status');
+        const attendeesTable = document.getElementById('attendeesTable').getElementsByTagName('tbody')[0];
+        const absenteesTable = document.getElementById('absenteesTable').getElementsByTagName('tbody')[0];
+        const apologiesTable = document.getElementById('apologiesTable').getElementsByTagName('tbody')[0];
 
-   APPENDIX: How to apply the Apache License to your work.
+        // Event listener for form submission
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Prevent form from refreshing page
 
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
+            // Get form values
+            const name = nameInput.value.trim();
+            const status = statusSelect.value;
 
-   Copyright [yyyy] [name of copyright owner]
+            // Validate input
+            if (name === '' || status === '') {
+                alert('Please enter both name and status!');
+                return;
+            }
 
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
+            // Create a new row for each section based on status
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${status === 'Attendant' ? attendeesCounter : status === 'Absentee' ? absenteesCounter : apologiesCounter}</td>
+                <td>${name}</td>
+                <td>${status}</td>
+            `;
 
-       http://www.apache.org/licenses/LICENSE-2.0
+            // Append the row to the appropriate table based on status
+            if (status === 'Attendant') {
+                attendeesTable.appendChild(row);
+                attendeesCounter++;
+            } else if (status === 'Absentee') {
+                absenteesTable.appendChild(row);
+                absenteesCounter++;
+            } else if (status === 'Apology') {
+                apologiesTable.appendChild(row);
+                apologiesCounter++;
+            }
 
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+            // Clear the form fields for next entry
+            nameInput.value = '';
+            statusSelect.value = '';
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session Agenda</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    h2 {
+      margin-top: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    td {
+      min-height: 40px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Session Agenda</h2>
+
+<table>
+  <tr>
+    <th>No.</th>
+    <th>Time</th>
+    <th>Agenda Item</th>
+    <th>Presenter / Responsible</th>
+    <th>Remarks</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td contenteditable="true" id="time1"></td>
+    <td contenteditable="true" id="agenda1"></td>
+    <td contenteditable="true" id="presenter1"></td>
+    <td contenteditable="true" id="remarks1"></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td contenteditable="true" id="time2"></td>
+    <td contenteditable="true" id="agenda2"></td>
+    <td contenteditable="true" id="presenter2"></td>
+    <td contenteditable="true" id="remarks2"></td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td contenteditable="true" id="time3"></td>
+    <td contenteditable="true" id="agenda3"></td>
+    <td contenteditable="true" id="presenter3"></td>
+    <td contenteditable="true" id="remarks3"></td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td contenteditable="true" id="time4"></td>
+    <td contenteditable="true" id="agenda4"></td>
+    <td contenteditable="true" id="presenter4"></td>
+    <td contenteditable="true" id="remarks4"></td>
+  </tr>
+</table>
+<body>
+
+<h2>Session Report - Challenges</h2>
+
+<table>
+  <tr>
+    <th>No.</th>
+    <th>Challenge</th>
+    <th>Assigned To</th>
+    <th>Position</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td contenteditable="true" id="challenge1"></td>
+    <td contenteditable="true" id="assigned1"></td>
+    <td contenteditable="true" id="position1"></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td contenteditable="true" id="challenge2"></td>
+    <td contenteditable="true" id="assigned2"></td>
+    <td contenteditable="true" id="position2"></td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td contenteditable="true" id="challenge3"></td>
+    <td contenteditable="true" id="assigned3"></td>
+    <td contenteditable="true" id="position3"></td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td contenteditable="true" id="challenge4"></td>
+    <td contenteditable="true" id="assigned4"></td>
+    <td contenteditable="true" id="position4"></td>
+  </tr>
+</table>
+
+<button onclick="saveData()">Save Report</button>
+<button onclick="clearData()">Clear Report</button>
+
+<script>
+function saveData() {
+  for (let i = 1; i <= 4; i++) {
+    localStorage.setItem("challenge" + i, document.getElementById("challenge" + i).innerText);
+    localStorage.setItem("assigned" + i, document.getElementById("assigned" + i).innerText);
+    localStorage.setItem("position" + i, document.getElementById("position" + i).innerText);
+  }
+  alert("Report saved successfully!");
+}
+
+window.onload = function() {
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById("challenge" + i).innerText = localStorage.getItem("challenge" + i) || "";
+    document.getElementById("assigned" + i).innerText = localStorage.getItem("assigned" + i) || "";
+    document.getElementById("position" + i).innerText = localStorage.getItem("position" + i) || "";
+  }
+}
+
+function clearData() {
+  localStorage.clear();
+  location.reload();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Session End Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 10px;
+      text-align: left;
+      min-height: 30px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    td {
+      vertical-align: top;
+    }
+    button {
+      margin-top: 15px;
+      padding: 8px 15px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Session End Details</h2>
+
+<table>
+  <tr>
+    <th>No.</th>
+    <th>Ended By</th>
+    <th>Position / Role</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Remarks / Notes</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td contenteditable="true" id="endedBy1"></td>
+    <td contenteditable="true" id="role1"></td>
+    <td contenteditable="true" id="date1"></td>
+    <td contenteditable="true" id="time1"></td>
+    <td contenteditable="true" id="remarks1"></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td contenteditable="true" id="endedBy2"></td>
+    <td contenteditable="true" id="role2"></td>
+    <td contenteditable="true" id="date2"></td>
+    <td contenteditable="true" id="time2"></td>
+    <td contenteditable="true" id="remarks2"></td>
+  </tr>
+</table>
+
+<button onclick="saveEndDetails()">Save End Details</button>
+<button onclick="clearEndDetails()">Clear End Details</button>
+
+<script>
+function saveEndDetails() {
+  for (let i = 1; i <= 2; i++) {
+    localStorage.setItem("endedBy" + i, document.getElementById("endedBy" + i).innerText);
+    localStorage.setItem("role" + i, document.getElementById("role" + i).innerText);
+    localStorage.setItem("date" + i, document.getElementById("date" + i).innerText);
+    localStorage.setItem("time" + i, document.getElementById("time" + i).innerText);
+    localStorage.setItem("remarks" + i, document.getElementById("remarks" + i).innerText);
+  }
+  alert("Session end details saved successfully!");
+}
+
+window.onload = function() {
+  for (let i = 1; i <= 2; i++) {
+    document.getElementById("endedBy" + i).innerText = localStorage.getItem("endedBy" + i) || "";
+    document.getElementById("role" + i).innerText = localStorage.getItem("role" + i) || "";
+    document.getElementById("date" + i).innerText = localStorage.getItem("date" + i) || "";
+    document.getElementById("time" + i).innerText = localStorage.getItem("time" + i) || "";
+    document.getElementById("remarks" + i).innerText = localStorage.getItem("remarks" + i) || "";
+  }
+}
+
+function clearEndDetails() {
+  for (let i = 1; i <= 2; i++) {
+    localStorage.removeItem("endedBy" + i);
+    localStorage.removeItem("role" + i);
+    localStorage.removeItem("date" + i);
+    localStorage.removeItem("time" + i);
+    localStorage.removeItem("remarks" + i);
+  }
+  location.reload();
+}
+</script>
+</body>
+</html>
